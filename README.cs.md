@@ -26,7 +26,29 @@ HHPort RNGD je neoficiální nativní port enginu hry **Command & Conquer: Reneg
 
 ## Ovládání a pozice
 
-Vlevo se pohybujete, vpravo se rozhlížíte. Zaměřovač střílí, USE slouží k interakci a ESC k pauze. V menu klepejte přímo na položky. Na ovladači použijte obě páčky, RT pro střelbu, A pro skok, X pro přebití, Y pro interakci a Start pro pauzu.
+Vlevo se pohybujete, vpravo se rozhlížíte. Zaměřovač střílí, USE slouží k interakci a ESC k pauze. V menu klepejte přímo na položky.
+
+### Ovládání gamepadem
+
+| Ovladač | Akce ve hře |
+| --- | --- |
+| Levá páčka | Pohyb |
+| Pravá páčka | Rozhlížení. Čím víc páčku vychýlíte, tím rychleji se otáčíte. |
+| RT | Střelba |
+| LT | Alternativní střelba |
+| A | Skok |
+| B | Přikrčení |
+| X | Přebití |
+| Y | Použití předmětu nebo interakce |
+| LB nebo D-pad ← | Předchozí zbraň |
+| RB nebo D-pad → | Další zbraň |
+| D-pad ↑ | Mapa |
+| D-pad ↓ nebo Select | EVA s cíli mise |
+| Start | Nabídka pauzy (Esc) |
+| Podržení stisknuté levé páčky (L3) | Chůze |
+| Stisk pravé páčky (R3) | Přepnutí pohledu mezi první a třetí osobou |
+
+### Ukládání a načítání pozic
 
 Přes ESC → Save Game pojmenujte pozici. Otevřete ji přes Load Game. Střídejte více pozic. Aktualizaci instalujte přes předchozí betu. Opakovaný import zachová pozice. Export záloh zatím chybí. **Vymazání dat nebo odinstalace v Nastavení → Aplikace smaže soukromé pozice a importovaná data.** Ponechte si originály na PC.
 

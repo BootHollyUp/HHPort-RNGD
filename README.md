@@ -26,7 +26,29 @@ HHPort RNGD is an unofficial native Android port of the **Command & Conquer: Ren
 
 ## Controls and saves
 
-Use the left stick to move and the right side to look. Tap the crosshair to fire, USE to interact and ESC to pause. Tap menu items directly. On a controller use both sticks, RT to fire, A to jump, X to reload, Y to interact and Start to pause.
+Use the left stick to move and the right side to look. Tap the crosshair to fire, USE to interact and ESC to pause. Tap menu items directly.
+
+### Gamepad controls
+
+| Control | In-game action |
+| --- | --- |
+| Left stick | Move |
+| Right stick | Look around. Tilt farther to turn faster. |
+| RT | Fire |
+| LT | Alternate fire |
+| A | Jump |
+| B | Crouch |
+| X | Reload |
+| Y | Use or interact |
+| LB or D-pad ← | Previous weapon |
+| RB or D-pad → | Next weapon |
+| D-pad ↑ | Open the map |
+| D-pad ↓ or Select | Open EVA mission objectives |
+| Start | Open the pause menu (Esc) |
+| Hold the left stick button (L3) | Walk |
+| Press the right stick (R3) | Switch between first-person and third-person view |
+
+### Saving and loading
 
 Use ESC → Save Game and give the slot a name. Load it through Load Game. Keep multiple slots. For updates install the newer signed beta over the old one. Import again preserves saves. Saves are private to the app and there is no supported backup export yet. **Clearing storage or uninstalling via Android Settings → Apps deletes saves and imported data.** Keep your PC originals.
 
