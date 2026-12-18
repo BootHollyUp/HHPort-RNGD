@@ -1,0 +1,139 @@
+{
+  "name": "Hlášení chyby",
+  "description": "Popište jeden problém česky.",
+  "title": "[Bug] ",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Veřejné hlášení. Nepřikládejte osobní údaje, data hry, hesla ani úplné logy."
+      }
+    },
+    {
+      "type": "input",
+      "id": "version",
+      "attributes": {
+        "label": "Verze HHPort RNGD"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "model",
+      "attributes": {
+        "label": "Model zařízení"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "android",
+      "attributes": {
+        "label": "Verze Androidu"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "problem",
+      "attributes": {
+        "label": "Co se stalo?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "expected",
+      "attributes": {
+        "label": "Očekávaný výsledek"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "steps",
+      "attributes": {
+        "label": "Postup zopakování"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "frequency",
+      "attributes": {
+        "label": "Četnost",
+        "options": [
+          "Jednou",
+          "Občas",
+          "Vždy",
+          "Nevím"
+        ]
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "mission",
+      "attributes": {
+        "label": "Mise"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "gpu",
+      "attributes": {
+        "label": "GPU"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "controls",
+      "attributes": {
+        "label": "Ovládání"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "edition",
+      "attributes": {
+        "label": "Zdroj a verze hry"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "excerpt",
+      "attributes": {
+        "label": "Krátký anonymizovaný výpis chyby"
+      },
+      "validations": {
+        "required": false
+      }
+    }
+  ]
+}

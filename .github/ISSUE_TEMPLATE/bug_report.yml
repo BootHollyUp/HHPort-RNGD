@@ -1,0 +1,139 @@
+{
+  "name": "Bug report",
+  "description": "Report one problem in English.",
+  "title": "[Bug] ",
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "Public report. Do not post personal details, game files, passwords or full logs."
+      }
+    },
+    {
+      "type": "input",
+      "id": "version",
+      "attributes": {
+        "label": "HHPort RNGD version"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "model",
+      "attributes": {
+        "label": "Device model"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "android",
+      "attributes": {
+        "label": "Android version"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "problem",
+      "attributes": {
+        "label": "What happened?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "expected",
+      "attributes": {
+        "label": "Expected result"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "steps",
+      "attributes": {
+        "label": "Steps to reproduce"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "frequency",
+      "attributes": {
+        "label": "Frequency",
+        "options": [
+          "Once",
+          "Sometimes",
+          "Always",
+          "Unknown"
+        ]
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "mission",
+      "attributes": {
+        "label": "Mission"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "gpu",
+      "attributes": {
+        "label": "GPU"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "controls",
+      "attributes": {
+        "label": "Controls"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "input",
+      "id": "edition",
+      "attributes": {
+        "label": "Game edition and version"
+      },
+      "validations": {
+        "required": false
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "excerpt",
+      "attributes": {
+        "label": "Short anonymous error excerpt"
+      },
+      "validations": {
+        "required": false
+      }
+    }
+  ]
+}

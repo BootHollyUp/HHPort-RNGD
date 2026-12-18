@@ -1,0 +1,26 @@
+HHPort RNGD, 18 December 2026
+
+Copyright 2025 Electronic Arts Inc.
+Modified by HHPort in December 2026. This is a modified Android ARM64
+port, independent of Electronic Arts Inc. and its affiliates. No endorsement
+or affiliation is claimed. No trademark rights are granted. No warranty.
+Retain EA/LICENSE.md in full, including the additional terms and disclaimer,
+and EA/NOTICE.md for the original provenance and previous modifications.
+
+Android changes include the native host, 64-bit compatibility, GLES rendering,
+touch and gamepad controls, save/load fixes, the library and local data import.
+Controls reference the Q3E layout in idTech4A++ by glKarin and contributors.
+
+OpenAL Soft 1.23.1, OpenAL authors and contributors, GNU Library GPL v2
+or later. See OpenAL/COPYING and the accompanying BSD and MIT notices.
+KEMAR HRTF measurements by Bill Gardner and Keith Martin,
+Copyright 1994 MIT Media Laboratory.
+https://sound.media.mit.edu/resources/KEMAR.html
+
+LZO 0.20, Copyright 1996 Markus Franz Xaver Johannes Oberhumer.
+GNU Library GPL v2 or later. See OpenAL/COPYING and LZO notices.
+stb_truetype, Copyright 2017 Sean Barrett, MIT license.
+minimp3 by lieff and contributors, CC0 1.0.
+Android native_app_glue, Copyright 2010 The Android Open Source Project.
+Android NDK r28c, including LLVM runtime libraries. See NDK notices.
+

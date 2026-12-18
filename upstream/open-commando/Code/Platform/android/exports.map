@@ -1,0 +1,7 @@
+/* libhhccr.so exports only the NativeActivity entry point. */
+{
+  global:
+    ANativeActivity_onCreate;
+  local:
+    *;
+};

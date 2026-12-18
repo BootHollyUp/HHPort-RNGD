@@ -1,0 +1,11 @@
+/build/
+*.p12
+*.jks
+*.keystore
+*.apk
+*.idsig
+*.dpapi
+*.sav
+*.mix
+*.dat
+/upstream/open-commando/git-hash.txt
