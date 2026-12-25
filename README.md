@@ -40,10 +40,11 @@ Use the left stick to move and the right side to look. Tap the crosshair to fire
 | B | Crouch |
 | X | Reload |
 | Y | Use or interact |
-| LB or D-pad ← | Previous weapon |
-| RB or D-pad → | Next weapon |
-| D-pad ↑ | Open the map |
-| D-pad ↓ or Select | Open EVA mission objectives |
+| LB | Previous weapon |
+| RB | Next weapon |
+| D-pad ↑ / ↓ (hold) | Zoom in / out while using the sniper scope |
+| D-pad ← | Open the map |
+| D-pad → or Select | Open EVA mission objectives |
 | Start | Open the pause menu (Esc) |
 | Hold the left stick button (L3) | Walk |
 | Press the right stick (R3) | Switch between first-person and third-person view |
@@ -54,7 +55,7 @@ Use ESC → Save Game and give the slot a name. Load it through Load Game. Keep 
 
 ## Testing and limitations
 
-The project owner confirmed playability and the controller test. Device checks on the S26 included folder import, menus and the opening of M01. Touch movement, aiming, shooting and saving/loading were also checked during development. The campaign has not been completed in this beta. Please report missing textures, especially near water in M03, mission transitions, crashes and controller issues. Bink video playback is unavailable. Multiplayer is unsupported. No network permission or automatic log upload.
+The project owner confirmed playability and the controller test. Device checks on the S26 included folder import, menus and the opening of M01. Touch movement, aiming, shooting and saving/loading were also checked during development. On the S26, a development build passed three consecutive mission transitions using a test command to trigger mission success. The full campaign remains unverified. Please report missing textures, especially near water in M03, mission transitions, crashes and controller issues. Bink video playback is unavailable. Multiplayer is unsupported. No network permission or automatic log upload.
 
 ## Credits & Acknowledgements
 
@@ -78,7 +79,7 @@ The project owner directed development and tested gameplay. Claude Code and Code
 
 ## How to Build
 
-Use the [source at the release tag](https://github.com/BootHollyUp/HHPort-RNGD/tree/v0.1.0-beta.1) and the [build and relinking guide](BUILD.md).
+Use the [source at the release tag](https://github.com/BootHollyUp/HHPort-RNGD/tree/v0.1.0-beta.2) and the [build and relinking guide](BUILD.md).
 
 ### Legal Disclaimer
 

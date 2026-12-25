@@ -1,5 +1,11 @@
 # Android changes by HHPort
 
+### 2026-12-25 · 0.1.0-beta.2
+
+- Clamp bump map samples at texture edges in WW3D2/bitmaphandler.cpp (issue #1).
+- Use held D-pad up/down for scoped zoom and left/right for map/EVA in Platform/android/touch_controls.cpp and .h and Combat/input.cpp. Updated English and Czech controls.
+
+
 15–18 December 2026. HHPort added the Android frontend, manifest, icon, build script, import checks, language switch and documentation. Engine changes relative to Open Commando 451983254bc11fce5149ccff9c4ec7dea153e74c follow. Dates refer to the development history. This source snapshot excludes desktop assets and unrelated build targets.
 
 ### 2026-12-18 · Redact local assertion paths and neutralize legacy Android promotional labels

@@ -4,7 +4,7 @@
 
 ### Veřejná beta — pomozte nám vyladit HHPort RNGD
 
-Děkujeme, že zkoušíte HHPort RNGD! Jde o první veřejnou betaverzi. Můžete narazit na pády aplikace, chyby v grafice nebo potíže s ovládáním.
+Děkujeme, že zkoušíte HHPort RNGD! Jde o veřejnou betaverzi. Můžete narazit na pády aplikace, chyby v grafice nebo potíže s ovládáním.
 
 Budeme rádi, když nám pomůžete port otestovat na svém zařízení. Pokud něco nefunguje, napište nám prosím do GitHub Issues, co se stalo, co jste očekávali a jak můžeme chybu zopakovat. Přidejte model zařízení, verzi Androidu a verzi HHPort RNGD. Pomůže nám i krátké hlášení.
 
@@ -40,10 +40,11 @@ Vlevo se pohybujete, vpravo se rozhlížíte. Zaměřovač střílí, USE slouž
 | B | Přikrčení |
 | X | Přebití |
 | Y | Použití předmětu nebo interakce |
-| LB nebo D-pad ← | Předchozí zbraň |
-| RB nebo D-pad → | Další zbraň |
-| D-pad ↑ | Mapa |
-| D-pad ↓ nebo Select | EVA s cíli mise |
+| LB | Předchozí zbraň |
+| RB | Další zbraň |
+| D-pad ↑ / ↓ (držet) | Přiblížit / oddálit při míření přes puškohled |
+| D-pad ← | Mapa |
+| D-pad → nebo Select | EVA s cíli mise |
 | Start | Nabídka pauzy (Esc) |
 | Podržení stisknuté levé páčky (L3) | Chůze |
 | Stisk pravé páčky (R3) | Přepnutí pohledu mezi první a třetí osobou |
@@ -54,7 +55,7 @@ Přes ESC → Save Game pojmenujte pozici. Otevřete ji přes Load Game. Stříd
 
 ## Testy a omezení
 
-Autor potvrdil hratelnost a funkčnost ovladače. Na S26 proběhl import, menu a začátek M01. Při vývoji jsme ověřili pohyb, míření, střelbu a uložení i načtení. Celou kampaň ještě testujeme. Hlášení oceníme zejména u textur vody v M03, přechodů misí, pádů a ovladačů. Videa Bink a multiplayer nejsou podporovány. Aplikace nevyžaduje síť a sama neodesílá logy.
+Autor potvrdil hratelnost a funkčnost ovladače. Na S26 proběhl import, menu a začátek M01. Při vývoji jsme ověřili pohyb, míření, střelbu a uložení i načtení. Ve vývojové verzi na S26 proběhly tři přechody mezi misemi za sebou. Vítězství jsme vyvolali testovacím příkazem. Celou kampaň ještě testujeme. Hlášení oceníme zejména u textur vody v M03, přechodů misí, pádů a ovladačů. Videa Bink a multiplayer nejsou podporovány. Aplikace nevyžaduje síť a sama neodesílá logy.
 
 ## Poděkování
 

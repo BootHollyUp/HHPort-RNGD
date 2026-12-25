@@ -134,18 +134,18 @@ void BitmapHandlerClass::Copy_Image(unsigned char *dest_surface, unsigned dest_s
 
     unsigned src_bpp = Get_Bytes_Per_Pixel(src_surface_format);
 
-    for (unsigned y = 0; y < dest_surface_height; y++) {
-      unsigned char *dest_ptr = dest_surface;
-      dest_ptr += y * dest_surface_pitch;
-      unsigned char *src_ptr_mid = src_surface;
-      src_ptr_mid += y * src_surface_pitch;
-      unsigned char *src_ptr_next_line = (src_ptr_mid + src_surface_pitch);
-      unsigned char *src_ptr_prev_line = (src_ptr_mid - src_surface_pitch);
+    // The texture loader resizes before bump conversion. Keep each sample
+    // inside its source row, including 1xN and Nx1 mip levels.
+    if (!src_bpp || !src_surface_width || !src_surface_height ||
+        dest_surface_width > src_surface_width || dest_surface_height > src_surface_height ||
+        src_surface_width > src_surface_pitch / src_bpp)
+      return;
 
-      if (y == src_surface_height - 1) // Don't go past the last line
-        src_ptr_next_line = src_ptr_mid;
-      if (y == 0) // Don't go before first line
-        src_ptr_prev_line = src_ptr_mid;
+    for (unsigned y = 0; y < dest_surface_height; y++) {
+      unsigned char *dest_ptr = dest_surface + size_t(y) * dest_surface_pitch;
+      unsigned char *src_ptr_mid = src_surface + size_t(y) * src_surface_pitch;
+      unsigned char *src_ptr_next_line = y + 1 < src_surface_height ? src_ptr_mid + src_surface_pitch : src_ptr_mid;
+      unsigned char *src_ptr_prev_line = y ? src_ptr_mid - src_surface_pitch : src_ptr_mid;
 
       for (unsigned x = 0; x < dest_surface_width; x++) {
         unsigned pixel00;
@@ -155,8 +155,8 @@ void BitmapHandlerClass::Copy_Image(unsigned char *dest_surface, unsigned dest_s
         unsigned pixel1M;
 
         Read_B8G8R8A8(pixel00, src_ptr_mid, src_surface_format, NULL, 0);
-        Read_B8G8R8A8(pixel01, src_ptr_mid + src_bpp, src_surface_format, NULL, 0);
-        Read_B8G8R8A8(pixelM1, src_ptr_mid - src_bpp, src_surface_format, NULL, 0);
+        Read_B8G8R8A8(pixel01, x + 1 < src_surface_width ? src_ptr_mid + src_bpp : src_ptr_mid, src_surface_format, NULL, 0);
+        Read_B8G8R8A8(pixelM1, x ? src_ptr_mid - src_bpp : src_ptr_mid, src_surface_format, NULL, 0);
         Read_B8G8R8A8(pixel10, src_ptr_prev_line, src_surface_format, NULL, 0);
         Read_B8G8R8A8(pixel1M, src_ptr_next_line, src_surface_format, NULL, 0);
 
@@ -210,7 +210,7 @@ void BitmapHandlerClass::Copy_Image(unsigned char *dest_surface, unsigned dest_s
           break;
         }
 
-        // Move one pixel to the left (src is 32-bpp)
+        // Advance to the next source pixel
         src_ptr_mid += src_bpp;
         src_ptr_prev_line += src_bpp;
         src_ptr_next_line += src_bpp;

@@ -36,6 +36,9 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "input.h"
+#ifdef __ANDROID__
+#include "../Platform/android/touch_controls.h"
+#endif
 #include "slist.h"
 #include "assets.h"
 #include "ini.h"
@@ -867,6 +870,11 @@ void Input::Update(void) {
     //
     if (COMBAT_CAMERA->Is_Star_Sniping()) {
 
+#ifdef __ANDROID__
+      const int zoom = Touch_Controls::Pad_Zoom();
+      if (zoom > 0) FunctionValue[INPUT_FUNCTION_ZOOM_IN] = 1.0f;
+      if (zoom < 0) FunctionValue[INPUT_FUNCTION_ZOOM_OUT] = 1.0f;
+#endif
       int key1 = FunctionPrimaryKeys[INPUT_FUNCTION_ZOOM_IN];
       int key2 = FunctionPrimaryKeys[INPUT_FUNCTION_ZOOM_OUT];
 

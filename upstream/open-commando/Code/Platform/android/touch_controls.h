@@ -31,6 +31,9 @@ void Init(const Host &host, int density_dpi);
 // Play: in a level, no dialog up. Menus otherwise (touch is the mouse there).
 bool In_Play();
 
+// Held D-pad direction in play: +1 in, -1 out, 0 neutral.
+int Pad_Zoom();
+
 // Touch in play. True when the event was used.
 bool Handle_Touch(const AInputEvent *event);
 

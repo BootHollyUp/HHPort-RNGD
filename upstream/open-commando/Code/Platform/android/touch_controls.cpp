@@ -336,6 +336,7 @@ struct Pad {
   bool lt = false, rt = false;
   int hat_x = 0, hat_y = 0;
   bool menu_click = false;
+  bool zoom_in = false, zoom_out = false;
 } Gamepad;
 
 const float PAD_DEAD = 0.15f;              // stick dead zone
@@ -362,10 +363,8 @@ const Key *Play_Key(int32_t code) {
   case AKEYCODE_BUTTON_SELECT: return &KEY_EVA;
   case AKEYCODE_BUTTON_THUMBL: return &KEY_WALK;
   case AKEYCODE_BUTTON_THUMBR: return &KEY_VIEW;
-  case AKEYCODE_DPAD_UP: return &KEY_MAP;
-  case AKEYCODE_DPAD_DOWN: return &KEY_EVA;
-  case AKEYCODE_DPAD_LEFT: return &KEY_PREV;
-  case AKEYCODE_DPAD_RIGHT: return &KEY_NEXT;
+  case AKEYCODE_DPAD_LEFT: return &KEY_MAP;
+  case AKEYCODE_DPAD_RIGHT: return &KEY_EVA;
   default: return nullptr;
   }
 }
@@ -387,6 +386,10 @@ const Key *Menu_Key(int32_t code) {
 const Key *Pad_Held[AKEYCODE_BUTTON_MODE + 1];
 
 void Pad_Button(int32_t code, bool down) {
+  if (Play && (code == AKEYCODE_DPAD_UP || code == AKEYCODE_DPAD_DOWN)) {
+    (code == AKEYCODE_DPAD_UP ? Gamepad.zoom_in : Gamepad.zoom_out) = down;
+    return;
+  }
   if (code < 0 || code > AKEYCODE_BUTTON_MODE)
     return;
   if (!down) {
@@ -413,6 +416,7 @@ void Pad_Button(int32_t code, bool down) {
 }
 
 void Release_Pad() {
+  Gamepad.zoom_in = Gamepad.zoom_out = false;
   for (int c = 0; c <= AKEYCODE_BUTTON_MODE; c++)
     if (Pad_Held[c]) {
       Hold(*Pad_Held[c], SRC_PAD, false);
@@ -625,6 +629,8 @@ void Init(const Host &host, int density_dpi) {
 }
 
 bool In_Play() { return Play; }
+
+int Pad_Zoom() { return Play ? int(Gamepad.zoom_in) - int(Gamepad.zoom_out) : 0; }
 
 void Frame() {
   // Play: a level is running, the player exists, and no dialog (menus,
