@@ -1,6 +1,6 @@
 # HHPort RNGD 0.1.0-beta.3-test
 
-This is a private test build for mission controls. It installs alongside beta.2 as **HHPort RNGD Test**. Keep the original app installed. The test app needs a separate import of your own game files and has separate saves.
+This is a public test build for mission controls. It installs alongside beta.2 as **HHPort RNGD Test**. Keep the original app installed. The test app needs a separate import of your own game files and has separate saves.
 
 1. Leave **Compatibility controls** off. Start a mission, wait until you can move, then try the left stick, aiming, jumping and firing. Also try dragging the lower left of the touchscreen. Pause and resume with Start or Back.
 2. If input fails, reopen the launcher and enable **Compatibility controls** before pressing Play. Repeat the test.
