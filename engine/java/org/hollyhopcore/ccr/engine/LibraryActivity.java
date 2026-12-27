@@ -145,6 +145,25 @@ public final class LibraryActivity extends Activity {
         controls.addView(pad);
         add(body, controls, 30);
         add(body, text(GameData.tr("Move with the left stick and drag on the right to look around. Tap menu items directly.\n\nWe recommend a gamepad. Our team tested GXTrust successfully. The game ran on a Samsung Galaxy S26 with Android 17.", "Levou páčkou se pohybuj, tažením vpravo se rozhlížej. V menu klepni přímo na položku.\n\nDoporučujeme gamepad. Náš tým úspěšně vyzkoušel GXTrust. Hra fungovala na Samsungu Galaxy S26 s Androidem 17."), 14, MUTED, false), 7);
+        File compat = new File(getFilesDir(), "input-compat");
+        Switch fallback = new Switch(this);
+        fallback.setText(GameData.tr("Compatibility controls", "Náhradní ovládání"));
+        fallback.setTextColor(LIGHT);
+        fallback.setTextSize(16);
+        fallback.setMinHeight(dp(48));
+        fallback.setChecked(compat.exists());
+        fallback.setOnClickListener(v -> {
+            try {
+                if (fallback.isChecked()) compat.createNewFile();
+                else if (compat.exists() && !compat.delete()) throw new IOException();
+            } catch (IOException e) {
+                fallback.setChecked(compat.exists());
+                Toast.makeText(this, GameData.tr("Could not save setting", "Nastavení se nepodařilo uložit"), Toast.LENGTH_SHORT).show();
+            }
+        });
+        add(body, fallback, 12);
+        add(body, text(GameData.tr("If controls stop working in a mission, turn this on before pressing Play. Hold the left stick forward. Three green dots indicate gameplay, stick movement and movement received by the engine.",
+                "Když v misi nefunguje ovládání, zapni tuto volbu před spuštěním hry. Drž levou páčku dopředu. Tři zelené tečky zleva ukazují herní režim, pohyb páčky a přijetí pohybu enginem."), 14, MUTED, false), 3);
         add(body, button(GameData.tr("About & credits", "O aplikaci a poděkování"), false, v -> about()), 18);
         add(body, button(GameData.tr("Čeština", "English"), false, v -> {
             if (busy) return;
@@ -168,7 +187,8 @@ public final class LibraryActivity extends Activity {
 
     private void about() {
         boolean beta = "io.github.boothollyup.hhport.rngd".equals(getPackageName());
-        String version = beta ? "0.1.0-beta.2" : "0.1.0-beta.2-local";
+        String version = getPackageName().endsWith(".inputtest") ? "0.1.0-beta.3-test"
+                : beta ? "0.1.0-beta.3" : "0.1.0-beta.3-local";
         TextView content = text(version + "\n\n" + GameData.tr("Help test the campaign. Report the mission, steps, device model, Android and app versions. Keep personal details and game data private.\n\nCredits & acknowledgements\n\nThank you to netanelgilad and the Open Commando contributors for bringing the engine to the browser and making it easier to adapt to other platforms.\nhttps://github.com/netanelgilad/open-commando\n\nThank you to winterheart and the Rebel contributors for modernizing the original code and build system that Open Commando builds on.\nhttps://github.com/winterheart/CnC_Rebel\n\nThank you to Westwood Studios for creating the game, to Electronic Arts for releasing the source code, and to everyone testing HHPort RNGD and reporting bugs.",
                 "Pomoz otestovat kampaň. Při hlášení chyby uveď misi, postup, model, verzi Androidu a aplikace. Nesdílej osobní údaje ani herní data.\n\nPoděkování\n\nDěkujeme netanelgiladovi a přispěvatelům Open Commando za port enginu do prohlížeče, který usnadnil přenos na další platformy.\nhttps://github.com/netanelgilad/open-commando\n\nDěkujeme winterheartovi a přispěvatelům projektu Rebel za modernizaci původního kódu a sestavovacího systému, na kterém staví Open Commando.\nhttps://github.com/winterheart/CnC_Rebel\n\nDěkujeme Westwood Studios za hru, Electronic Arts za zveřejnění zdrojového kódu a všem testerům za hlášení chyb.\n\nPrávní upozornění\n\nHHPort RNGD je nezávislý, neoficiální komunitní port herního enginu pro Android kompatibilní se hrou Command & Conquer: Renegade.\n\nProjekt není nijak spojen se společností Electronic Arts Inc. ani s jejími přidruženými společnostmi. Žádná z těchto společností jej neschválila, nesponzoruje ani nepodporuje.\n\nVeškeré ochranné známky a autorská práva náleží příslušným vlastníkům.\n\nSoučástí projektu nejsou žádná původní herní data ani je nešíříme. Uživatelé musí dodat vlastní legálně získanou kopii původní hry.\n\nProjekt vychází z upraveného otevřeného zdrojového kódu enginu vydaného pod licencí GNU GPL v3 včetně příslušných dodatečných podmínek společnosti Electronic Arts.")
                 + "\n\nLegal Disclaimer\n\nHHPort RNGD is an independent, unofficial, community-developed Android engine port compatible with Command & Conquer: Renegade.\n\nThis project is not affiliated with, endorsed by, sponsored by, or associated with Electronic Arts Inc. or its affiliates.\n\nAll trademarks and copyrights belong to their respective owners.\n\nNo original game assets are included or distributed. Users must provide their own legally acquired copy of the original game.\n\nThis project is based on modified open-source engine code released under the GNU GPL v3, including the applicable additional terms provided by Electronic Arts.", 15, LIGHT, false);

@@ -395,6 +395,12 @@ void DialogMgrClass::On_Frame_Update(void) {
   //
   //	Return from "dialog" mode if the ESC key has been let up...
   //
+#ifdef __ANDROID__
+  // On_Key_Up skips events during a transition. Refresh the cached state
+  // before testing Escape so a released Start/Back cannot block gameplay.
+  if (IsInMenuMode && DialogList.Count() == 0)
+    ::GetKeyboardState(KeyboardState);
+#endif
   if (IsInMenuMode && DialogList.Count() == 0 && ((KeyboardState[VK_ESCAPE] & 0x80) == 0)) {
     IsInMenuMode = false;
     Input->Exit_Menu_Mode();

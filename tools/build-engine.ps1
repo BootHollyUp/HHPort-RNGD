@@ -11,6 +11,7 @@ param(
  [string]$Platform='android-37.0',
  [int]$Jobs=8,
  [switch]$NoApk,
+ [switch]$InputTest,
  # Emulator/bring-up only: android:debuggable, so run-as can copy test data
  # into the app's internal storage. Never for a release build.
  [switch]$Debuggable,
@@ -37,7 +38,7 @@ try {
  if($Beta){
   if($Debuggable){throw 'Beta must not be debuggable'}
   if(!$KeyStore -or !$env:HH_RNGD_PASS){throw 'Supply -KeyStore and HH_RNGD_PASS for beta signing'}
-  $apkName='HHPort-RNGD-0.1.0-beta.2.apk'
+  $apkName='HHPort-RNGD-0.1.0-beta.3.apk'
  }
  Invoke-CheckedTool "$cm/cmake.exe" @('-S','upstream/open-commando','-B',$b,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$cm/ninja.exe",
   "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake",'-DANDROID_ABI=arm64-v8a','-DANDROID_PLATFORM=android-26',
@@ -75,10 +76,19 @@ try {
  Invoke-CheckedTool "$llvm/llvm-strip.exe" @('--strip-unneeded',$openal,'-o',"$p/lib/arm64-v8a/libopenal.so")
  Invoke-CheckedTool "$bt/aapt2.exe" @('compile','--dir','engine/res','-o',"$p/res.zip")
  $link=@('link','-I',$jar,"$p/res.zip",'--manifest','engine/AndroidManifest.xml','--min-sdk-version','26',
-  '--target-sdk-version','35','--version-code','3','--version-name','0.1.0-beta.2-local','-o',"$p/base.apk")
+  '--target-sdk-version','35','--version-code','4','--version-name','0.1.0-beta.3-local','-o',"$p/base.apk")
  if($Beta){
-  $link[$link.IndexOf('0.1.0-beta.2-local')]='0.1.0-beta.2'
+  $link[$link.IndexOf('0.1.0-beta.3-local')]='0.1.0-beta.3'
   $link+=@('--rename-manifest-package','io.github.boothollyup.hhport.rngd')
+ }
+ if($InputTest){
+  if($Beta -or $Debuggable){throw 'Use -InputTest separately'}
+  $apkName='HHPort-RNGD-0.1.0-beta.3-test.apk'
+  $manifest=(Get-Content engine/AndroidManifest.xml -Raw).Replace('android:label="HHPort RNGD"', 'android:label="HHPort RNGD Test"')
+  Set-Content "$p/TestManifest.xml" $manifest -Encoding utf8NoBOM
+  $link[$link.IndexOf('engine/AndroidManifest.xml')]="$p/TestManifest.xml"
+  $link[$link.IndexOf('0.1.0-beta.3-local')]='0.1.0-beta.3-test'
+  $link+=@('--rename-manifest-package','io.github.boothollyup.hhport.rngd.inputtest')
  }
  if($Debuggable){ $link+='--debug-mode'; 'Debuggable APK (bring-up only, not for release)' }
  Invoke-CheckedTool "$bt/aapt2.exe" $link

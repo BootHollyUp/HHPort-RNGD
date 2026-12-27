@@ -17,6 +17,7 @@
 
 // Engine state: is a level being played, with no dialog up?
 #include "combat.h"
+#include "input.h"
 #include "dialogmgr.h"
 #include "gamemode.h"
 
@@ -57,9 +58,19 @@ const Key KEY_ARROW_LEFT = {0xCB, 0x25}, KEY_ARROW_RIGHT = {0xCD, 0x27};
 enum Source { SRC_TOUCH = 1, SRC_PAD = 2 };
 unsigned char Held[256];
 unsigned char Held_Mouse[2];
+bool Compatibility = false, MissingProfile = true, EngineMovement = false;
+bool Pressed[256], MousePressed[2];
+float LookX = 0, LookY = 0;
+
+bool Direct_Mode() { return Compatibility || MissingProfile; }
+void Clear_Presses() {
+  std::memset(Pressed, 0, sizeof(Pressed));
+  std::memset(MousePressed, 0, sizeof(MousePressed));
+}
 
 void Hold(const Key &k, Source src, bool down) {
   unsigned char &h = Held[k.scan & 0xFF];
+  if (Play && down && !h) Pressed[k.scan & 0xFF] = true;
   unsigned char was = h;
   h = down ? (h | src) : (h & ~src);
   if (!was != !h)
@@ -68,6 +79,7 @@ void Hold(const Key &k, Source src, bool down) {
 
 void Hold_Mouse(int button, Source src, bool down) {
   unsigned char &h = Held_Mouse[button];
+  if (Play && down && !h) MousePressed[button] = true;
   unsigned char was = h;
   h = down ? (h | src) : (h & ~src);
   if (!was != !h)
@@ -97,8 +109,9 @@ const float LOOK_STICK_DP = 55;       // thumb travel for full speed (touch)
 const float LOOK_STICK_DEAD = 0.06f;  // touch: thumb jitter does not turn
 
 void Look_Rate(float tx, float ty, float dt) {
-  if (tx || ty)
-    Look(tx * std::fabs(tx) * LOOK_COUNTS_PER_S * dt, ty * std::fabs(ty) * LOOK_COUNTS_PER_S * dt);
+  LookX = tx * std::fabs(tx) * LOOK_COUNTS_PER_S;
+  LookY = ty * std::fabs(ty) * LOOK_COUNTS_PER_S;
+  if (tx || ty) Look(LookX * dt, LookY * dt);
 }
 
 /* ------------------------------------------------------------- layout */
@@ -630,6 +643,47 @@ void Init(const Host &host, int density_dpi) {
 
 bool In_Play() { return Play; }
 
+void Set_Compatibility(bool enabled) { Compatibility = enabled; }
+void Missing_Profile(bool missing) { MissingProfile = missing; }
+void Input_Status(bool movement) { EngineMovement = movement; }
+
+// Use the same mobile state as the virtual keyboard. In compatibility mode
+// it drives actions directly, independently of the PC key configuration.
+void Apply_Mobile_Input(float *v, float sensitivity, bool invert) {
+  if (!Play || !Direct_Mode()) {
+    Clear_Presses();
+    return;
+  }
+  auto held = [](Key key) { return Held[key.scan] != 0; };
+  auto hit = [](Key key) { return Pressed[key.scan]; };
+  v[INPUT_FUNCTION_MOVE_FORWARD] = held(KEY_W);
+  v[INPUT_FUNCTION_MOVE_BACKWARD] = held(KEY_S);
+  v[INPUT_FUNCTION_MOVE_LEFT] = held(KEY_A);
+  v[INPUT_FUNCTION_MOVE_RIGHT] = held(KEY_D);
+  v[INPUT_FUNCTION_WALK_MODE] = held(KEY_WALK);
+  v[INPUT_FUNCTION_MOVE_UP] = held(KEY_JUMP);
+  v[INPUT_FUNCTION_MOVE_DOWN] = held(KEY_CROUCH);
+  v[INPUT_FUNCTION_CROUCH] = held(KEY_CROUCH);
+  v[INPUT_FUNCTION_JUMP] = hit(KEY_JUMP);
+  v[INPUT_FUNCTION_ACTION] = hit(KEY_USE);
+  v[INPUT_FUNCTION_RELOAD_WEAPON] = hit(KEY_RELOAD);
+  v[INPUT_FUNCTION_FIRST_PERSON_TOGGLE] = hit(KEY_VIEW);
+  v[INPUT_FUNCTION_NEXT_WEAPON] = hit(KEY_NEXT);
+  v[INPUT_FUNCTION_PREV_WEAPON] = hit(KEY_PREV);
+  v[INPUT_FUNCTION_MENU_TOGGLE] = hit(KEY_ESC);
+  v[INPUT_FUNCTION_EVA_MAP_SCREEN] = hit(KEY_MAP);
+  v[INPUT_FUNCTION_EVA_OBJECTIVES_SCREEN] = hit(KEY_EVA);
+  v[INPUT_FUNCTION_FIRE_WEAPON_PRIMARY] = Held_Mouse[0] || MousePressed[0];
+  v[INPUT_FUNCTION_FIRE_WEAPON_SECONDARY] = Held_Mouse[1] || MousePressed[1];
+  v[INPUT_FUNCTION_USE_WEAPON] = MousePressed[1];
+  float x = LookX * sensitivity, y = LookY * sensitivity * (invert ? 1 : -1);
+  v[INPUT_FUNCTION_WEAPON_LEFT] = std::max(-x, 0.0f);
+  v[INPUT_FUNCTION_WEAPON_RIGHT] = std::max(x, 0.0f);
+  v[INPUT_FUNCTION_WEAPON_UP] = std::max(y, 0.0f);
+  v[INPUT_FUNCTION_WEAPON_DOWN] = std::max(-y, 0.0f);
+  Clear_Presses();
+}
+
 int Pad_Zoom() { return Play ? int(Gamepad.zoom_in) - int(Gamepad.zoom_out) : 0; }
 
 void Frame() {
@@ -759,19 +813,33 @@ void Release_All() {
       Held_Mouse[b] = 0;
       H.mouse_button(b, false);
     }
-  Look_Rest_X = Look_Rest_Y = 0;
+  Look_Rest_X = Look_Rest_Y = LookX = LookY = 0;
+  Gamepad = Pad{};
+  EngineMovement = false;
+  Clear_Presses();
 }
 
 void Draw(int w, int h) {
   if (w <= 0 || h <= 0)
     return;
   Layout(w, h);
-  if (!Play || !Overlay_Visible)
+  if ((!Play || !Overlay_Visible) && !Compatibility)
     return;
   if (!Make_Program())
     return;
 
   Verts.clear();
+  if (Compatibility) {
+    // Diagnostic lights: play mode, mobile movement, engine movement.
+    const bool moving = Held[KEY_W.scan] || Held[KEY_A.scan] || Held[KEY_S.scan] || Held[KEY_D.scan];
+    const bool state[] = {Play, moving, EngineMovement};
+    for (int i = 0; i < 3; ++i) {
+      float x = w / 2.0f + (i - 1) * 17 * Dp;
+      Disc(x, 14 * Dp, 6 * Dp, Color{0, 0, 0, 0.8f});
+      Disc(x, 14 * Dp, 4 * Dp, state[i] ? Color{0.25f, 1, 0.65f, 1} : Color{0.52f, 0.52f, 0.52f, 1});
+    }
+  }
+  if (Play && Overlay_Visible) {
   // Stick: base ring, knob.
   float t = std::max(2.0f, Dp * 1.5f);
   Disc(Joy.x, Joy.y, Joy.r, FILL);
@@ -789,6 +857,7 @@ void Draw(int w, int h) {
       Disc(f.ox + f.tx * r, f.oy + f.ty * r, r * 0.35f, FILL_DOWN);
     }
 
+  }
   // Save what is changed; the D3D9 layer keeps its own copy of this state.
   GLint program, vao, array_buffer, draw_fb, viewport[4], src_rgb, dst_rgb, src_a, dst_a, eq_rgb, eq_a;
   GLboolean blend, depth, cull, scissor, stencil, mask[4];

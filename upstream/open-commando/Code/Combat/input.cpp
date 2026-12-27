@@ -650,6 +650,10 @@ void Input::Init(bool use_dinput) {
     DirectInput::Init();
   }
   UsingDirectInput = use_dinput;
+#ifdef __ANDROID__
+  Touch_Controls::Missing_Profile(true);
+  Set_Mouse_Sensitivity(MouseSensitivity);
+#endif
 
   _StatsHelpScreen = 0;
   _StatsObjectives = 0;
@@ -828,6 +832,9 @@ void Input::Update(void) {
   //
   memset(FunctionValue, 0, sizeof(FunctionValue));
 
+#ifdef __ANDROID__
+  Touch_Controls::Input_Status(false);
+#endif
   // No ESC, O, M, F1, etc in cinematics!
   if (COMBAT_CAMERA && COMBAT_CAMERA->Is_In_Cinematic() && !DebugManager::Allow_Cinematic_Keys()) {
     return;
@@ -859,6 +866,9 @@ void Input::Update(void) {
       FunctionValue[index] = max(value1, value2);
     }
 
+#ifdef __ANDROID__
+    Touch_Controls::Apply_Mobile_Input(FunctionValue, MouseScale, MouseInvert);
+#endif
     _StatsHelpScreen += Get_State(INPUT_FUNCTION_HELP_SCREEN) ? 1 : 0;
     _StatsObjectives += Get_State(INPUT_FUNCTION_EVA_OBJECTIVES_SCREEN) ? 1 : 0;
     _StatsMap += Get_State(INPUT_FUNCTION_EVA_MAP_SCREEN) ? 1 : 0;
@@ -886,8 +896,8 @@ void Input::Update(void) {
         //
         //	Does this function use one of the keys that is mapped to the zoom functions?
         //
-        if (FunctionPrimaryKeys[index] == key1 || FunctionSecondaryKeys[index] == key1 ||
-            FunctionPrimaryKeys[index] == key2 || FunctionSecondaryKeys[index] == key2) {
+        if ((key1 && (FunctionPrimaryKeys[index] == key1 || FunctionSecondaryKeys[index] == key1)) ||
+            (key2 && (FunctionPrimaryKeys[index] == key2 || FunctionSecondaryKeys[index] == key2))) {
           //
           //	Zero out this function as necessary
           //
@@ -948,6 +958,10 @@ void Input::Update(void) {
     FunctionValue[index] = max(value1, value2);
   }
 
+#ifdef __ANDROID__
+  Touch_Controls::Input_Status(Get_Amount(INPUT_FUNCTION_MOVE_FORWARD) || Get_Amount(INPUT_FUNCTION_MOVE_BACKWARD) ||
+                              Get_Amount(INPUT_FUNCTION_MOVE_LEFT) || Get_Amount(INPUT_FUNCTION_MOVE_RIGHT));
+#endif
   return;
 }
 
@@ -1393,18 +1407,24 @@ const int KEYNAME_MAP_COUNT = sizeof(DIK_KEY_NAME_ARRAY) / sizeof(KEY_NAME_MAPPI
 **
 */
 void Input::Load_Configuration(const char *filename) {
-  Free_Mappings();
 
   //
   //	Try to load the INI file
   //
   INIClass *input_ini = Get_INI(filename);
+#ifdef __ANDROID__
+  // An imported PC profile may refer to a file outside the Android data set.
+  if (!input_ini && stricmp(filename, DEFAULT_INPUT_FILENAME))
+    input_ini = Get_INI(DEFAULT_INPUT_FILENAME);
+#endif
   if (input_ini == NULL) {
     Debug_Say(("Input::Load_Configuration - Unable to load %s\n", filename));
     return;
   }
 
   //
+  // Only release the previous bindings after opening a replacement.
+  Free_Mappings();
   //	Loop over each function and try to read data about it from the INI
   //
   for (int index = 0; index < NUM_FUNCTIONS; index++) {
@@ -1431,7 +1451,7 @@ void Input::Load_Configuration(const char *filename) {
     //
     //	Set the secondary key for this function
     //
-    if (pri_key.Is_Empty() == false) {
+    if (sec_key.Is_Empty() == false) {
       FunctionSecondaryKeys[index] = Get_Key(sec_key);
     }
   }
@@ -1439,6 +1459,12 @@ void Input::Load_Configuration(const char *filename) {
   //
   //	Load the accelerated keys from the ini
   //
+#ifdef __ANDROID__
+  auto mapped = [](int f) { return FunctionPrimaryKeys[f] || FunctionSecondaryKeys[f]; };
+  Touch_Controls::Missing_Profile(!mapped(INPUT_FUNCTION_MOVE_FORWARD) || !mapped(INPUT_FUNCTION_MOVE_BACKWARD) ||
+                                  !mapped(INPUT_FUNCTION_MOVE_LEFT) || !mapped(INPUT_FUNCTION_MOVE_RIGHT) ||
+                                  !mapped(INPUT_FUNCTION_FIRE_WEAPON_PRIMARY));
+#endif
   Load_Accelerated_Keys(input_ini);
   Load_Misc_Settings(input_ini);
 

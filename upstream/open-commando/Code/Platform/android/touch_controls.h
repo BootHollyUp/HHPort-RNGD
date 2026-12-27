@@ -34,6 +34,12 @@ bool In_Play();
 // Held D-pad direction in play: +1 in, -1 out, 0 neutral.
 int Pad_Zoom();
 
+// Direct mobile controls for missing profiles or optional compatibility mode.
+void Set_Compatibility(bool enabled);
+void Missing_Profile(bool missing);
+void Apply_Mobile_Input(float *values, float sensitivity, bool invert);
+void Input_Status(bool movement);
+
 // Touch in play. True when the event was used.
 bool Handle_Touch(const AInputEvent *event);
 

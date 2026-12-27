@@ -612,8 +612,11 @@ void Handle_Cmd(android_app *app, int32_t cmd) {
     Set_Paused(true);
     break;
   case APP_CMD_LOST_FOCUS:
-    if (Engine_Started)
+    if (Engine_Started) {
+      Touch_Controls::Release_All();
       Rebel_Input_Release_All();
+      Rebel_Post_Message(WM_KEYUP, VK_ESCAPE, Key_LParam(0x01, false, false));
+    }
     break;
   case APP_CMD_SAVE_STATE:
     if (Engine_Started)
@@ -835,6 +838,7 @@ void android_main(android_app *app) {
 
   const char *internal = app->activity->internalDataPath;
   const char *external = app->activity->externalDataPath;
+  Touch_Controls::Set_Compatibility(access(Join(internal, "input-compat").c_str(), F_OK) == 0);
   std::string persist = Join(internal, "persist");
   mkdir(persist.c_str(), 0700);
   std::string game = Join(internal, "renegade");
